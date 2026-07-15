@@ -177,7 +177,7 @@ function App() {
                 }
               }}>
               <Typography sx={{ fontWeight: 700, fontSize: '1.1rem' }}>
-                Get Started →
+                Login →
               </Typography>
             </Box>
 
