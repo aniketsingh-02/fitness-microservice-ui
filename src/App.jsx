@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Route, Routes } from "react-router";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ActivityDetail from './component/ActivityDetail';
 import ActivityList from './component/ActivityList';
 import ActivityForm from './component/ActivityForm';
@@ -50,7 +50,23 @@ const ActivitiesPage = () => {
 }
 
 function App() {
+  // 1. Simply default to false. Now, every time the page reloads, the user is logged out.
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  // 2. If they reload on a page like /activities, this forces the URL back to /
+  useEffect(() => {
+    if (!isLoggedIn && window.location.pathname !== '/') {
+      window.location.replace('/');
+    }
+  }, [isLoggedIn]);
+
+  const handleLogin = () => {
+    setIsLoggedIn(true);
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+  };
 
   return (
     <Router>
@@ -157,7 +173,7 @@ function App() {
 
             {/* Login Button */}
             <Box
-              onClick={() => setIsLoggedIn(true)}
+              onClick={handleLogin}
               sx={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -195,7 +211,8 @@ function App() {
           minHeight: '100vh',
           background: 'linear-gradient(135deg, #0A0A0F 0%, #13131A 100%)'
         }}>
-          <Navbar onLogout={() => setIsLoggedIn(false)} />
+          <Navbar onLogout={handleLogout} /> 
+          
           <Box sx={{ pt: '64px' }}>
             <Routes>
               <Route path="/" element={<HomePage />}/>
@@ -209,4 +226,4 @@ function App() {
   )
 }
 
-export default App
+export default App;

@@ -1,13 +1,14 @@
 import { Box, Typography, Button, Avatar, Chip } from '@mui/material';
-import { useContext } from 'react';
-import { AuthContext } from 'react-oauth2-code-pkce';
 import { useNavigate } from 'react-router';
 import LogoutIcon from '@mui/icons-material/Logout';
 import FitnessCenterIcon from '@mui/icons-material/FitnessCenter';
 
-const Navbar = () => {
-    const { logOut, tokenData } = useContext(AuthContext);
+// Accept onLogout as a prop
+const Navbar = ({ onLogout }) => {
     const navigate = useNavigate();
+    
+    // Fallback if you removed AuthContext
+    const tokenData = null; 
 
     return (
         <Box sx={{
@@ -79,7 +80,12 @@ const Navbar = () => {
                     variant='outlined'
                     size='small'
                     startIcon={<LogoutIcon sx={{ fontSize: 16 }} />}
-                    onClick={logOut}
+                    onClick={() => {
+                        // 1. Reset the URL to the landing page
+                        navigate('/'); 
+                        // 2. Trigger the state change and clear storage in App.jsx
+                        if (onLogout) onLogout(); 
+                    }}
                     sx={{
                         borderColor: 'rgba(255,255,255,0.15)',
                         color: 'rgba(255,255,255,0.6)',
